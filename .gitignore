@@ -1,0 +1,7 @@
+.env
+.idea/
+.vscode/
+*.pdf
+*.mp3
+*.mp4
+* - transcript.txt

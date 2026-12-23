@@ -86,7 +86,7 @@ Structure:
 - Points from the recordings that the documents don't cover go in purple `talkbox` boxes titled "The speaker adds". If the speaker closes with a list of main points, put it in a box near the start.
 
 Style rules:
-- Write in English unless the user asks for another language.
+- Write in STE100 English unless the user asks for another language.
 - Formulas in real math notation, as LaTeX displays. Never plain text.
 - Prose in short, active, literal sentences. Explanations may be several sentences long; clarity beats brevity.
 - No long derivations unless they are the core idea; give the result and one line of reasoning.

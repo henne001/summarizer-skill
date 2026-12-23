@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Makes a summary (PDF and LaTeX) of each folder.
+set -euo pipefail
+
+usage() {
+  cat <<'U'
+Usage: ./summarize [options] FOLDER [FOLDER...]
+
+  --model NAME   model to use, for example opus or sonnet (default: your account's default)
+  --force        replace a summary that is already there
+  --login        log in and stop (otherwise asked on the first run)
+U
+}
+die() { echo "Error: $*" >&2; exit 1; }
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+image=summarizer:local
+folders=() options=() login=false
+while [ $# -gt 0 ]; do
+  case $1 in
+    --model) [ $# -ge 2 ] || die "--model needs a name"; export MODEL=$2; shift ;;
+    --force) options+=(--force) ;;
+    --login) login=true ;;
+    -h|--help) usage; exit 0 ;;
+    -*) usage >&2; exit 2 ;;
+    *) folders+=("$1") ;;
+  esac
+  shift
+done
+$login || [ ${#folders[@]} -gt 0 ] || { usage >&2; exit 2; }
+for f in "${folders[@]}"; do [ -d "$f" ] || die "not a folder: $f"; done
+docker info >/dev/null 2>&1 || die "Docker is not running, or you may not use it."
+
+if docker image inspect "$image" >/dev/null 2>&1; then
+  docker build -q -t "$image" -f "$here/docker/Dockerfile" "$here" >/dev/null
+else
+  echo "Building the image. This happens once and takes a few minutes."
+  docker build -t "$image" -f "$here/docker/Dockerfile" "$here"
+fi
+
+run=(docker run --rm --init -i -v summarizer-login:/login
+  --add-host host.docker.internal:host-gateway)
+[ -t 0 ] && [ -t 1 ] && run+=(-t)
+[ -f "$here/.env" ] && run+=(--env-file "$here/.env")
+# Passed on only when set, and they win over .env.
+for v in MODEL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL CLAUDE_CODE_OAUTH_TOKEN; do
+  [ -z "${!v:-}" ] || run+=(-e "$v")
+done
+
+if $login; then "${run[@]}" "$image" --login; fi
+failed=0
+for f in "${folders[@]}"; do
+  path=$(cd "$f" && pwd -P)
+  "${run[@]}" -e SOURCE_NAME="$(basename "$path")" \
+    --mount "type=bind,\"source=$path\",target=/host/source" "$image" "${options[@]}" \
+    || { echo "Failed: $path" >&2; failed=1; }
+done
+exit $failed
