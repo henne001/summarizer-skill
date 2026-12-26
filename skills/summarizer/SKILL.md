@@ -68,7 +68,9 @@ Otherwise quote the given value and move on. If something still looks wrong afte
 ### 3a. Structure
 1. **Title block:** the topic, the sources used, and the meaning of the blue star. Keep it short.
 2. **The main question** of the material in two or three sentences, and a small diagram of the route: which topics follow, and which question each one answers.
-3. **A symbol table at the front**, if the topic uses symbols or abbreviations. It must be **complete**: every symbol, operator, arrow and abbreviation used anywhere in the guide. Columns: symbol, how to say it, what it means in plain words. After writing, go through the finished text and add each symbol that is missing.
+3. **Symbols next to the content that uses them**, if the topic uses symbols or abbreviations. Do not put one large table at the front, because the reader then has to scroll back and forth. Put a small grey `symbox` directly under the heading of each section, and under a subsection that adds new symbols.
+   - It explains every symbol, operator, arrow and abbreviation of that part. Columns: symbol, how to say it, what it means in plain words.
+   - If a symbol comes back in a later section, repeat it there. Do not repeat it inside one section.
 4. **One section per main topic.** Each main topic **starts on a new page** (`\clearpage` before the `\section`). Merge small topics, so that no page is nearly empty.
 5. **Questions and exercises from the material**, with full reasoning, next to the topic they belong to. Do not add self-check questions or "try it yourself" prompts of your own.
 6. **A one-page recap** as the last page: the rules, the methods in steps, and the common pitfalls. It contains nothing new.
@@ -91,7 +93,7 @@ This is the most important part.
 - Do the same **inside worked examples**. Show the numbers that go in, the operation and the result. Never write "clearly" or "it follows that" for a step that a beginner cannot see.
 - In a derivation, put the rule used for each line beside that line.
 - Say in words what each result means, and whether it is what we expect.
-- Explain a new term in one or two plain sentences at its first use, also when it is in the symbol table.
+- Explain a new term in one or two plain sentences at its first use, also when it is in a symbol box.
 
 ### 3d. Boxes and figures
 - Use the boxes for the roles in section 4. The normal text between them must still tell the full story.
@@ -142,6 +144,7 @@ Preamble to reuse (replace `<Topic>`):
 \newtcolorbox{trapbox}[1]{colback=warn!6,colframe=warn,boxrule=0.6pt,arc=2pt,fonttitle=\bfseries\small,title={#1}}
 \newtcolorbox{exbox}[1]{colback=white,colframe=ink!60,boxrule=0.5pt,arc=2pt,fonttitle=\bfseries\small,title={#1}}
 \newtcolorbox{talkbox}[1][]{colback=talk!5,colframe=talk,boxrule=0.6pt,arc=2pt,fonttitle=\bfseries\small,title={The speaker adds#1}}
+\newtcolorbox{symbox}{colback=ink!4,colframe=ink!35,coltitle=ink,colbacktitle=ink!14,boxrule=0.5pt,arc=2pt,left=2mm,right=2mm,top=0.8mm,bottom=0.8mm,toptitle=0.2mm,bottomtitle=0.2mm,fonttitle=\bfseries\footnotesize,title={Symbols and terms used here}}
 \newcommand{\extra}{{\color{acc}$\bigstar$}~}
 \tikzset{nd/.style={circle,draw=ink,thick,minimum size=7mm,inner sep=0pt,font=\small},
  hl/.style={nd,fill=hil}, ar/.style={-{Stealth[length=2.2mm]},thick,draw=ink}}
@@ -152,6 +155,7 @@ Box roles:
 - `trapbox`: pitfalls.
 - `exbox`: examples.
 - `talkbox`: points from the recordings that are not in the documents.
+- `symbox`: the symbols of one section (a small `tabularx` inside).
 
 In diagrams, `nd` is a normal node, `hl` a highlighted one and `ar` an arrow.
 
@@ -164,6 +168,6 @@ In diagrams, `nd` is a normal node, `hl` a highlighted one and `ar` an arrow.
   - no section heading alone at the bottom of a page. Fix it with `\needspace{10\baselineskip}` right before that one `\section`. Don't add `\needspace` to every section: that wastes pages;
   - zoom in (render at ~80-110 dpi) on every new figure to check labels, legends and clipping.
 - Check each figure against the source image, arrow by arrow.
-- Check the text: every symbol is in the symbol table, no sentence is longer than about 25 words, and each step in each worked example has a reason.
+- Check the text: every symbol is in the symbol box of the section that uses it, no sentence is longer than about 25 words, and each step in each worked example has a reason.
 - Deliver the PDF and its `.tex` source as described in section 0. The `.tex` must build on its own, so draw figures in LaTeX instead of including image files.
 - Reply in a few lines: what the summary covers, what was left out or marked as not from the sources (star examples), and which files were used.

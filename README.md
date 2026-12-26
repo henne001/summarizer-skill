@@ -2,7 +2,7 @@
 
 A [Claude Code](https://claude.com/claude-code) skill that turns slides, documents and transcripts into one PDF that explains the topic from scratch.
 
-The summary is written for someone who is new to the topic. It uses simple English and follows one storyline: each topic starts with the problem it solves, and each step in a method or example comes with its reason. It also gives a symbol table, figures and a one-page recap. Dense material typically gives 12 to 18 pages.
+The summary is written for someone who is new to the topic. It uses simple English and follows one storyline: each topic starts with the problem it solves, and each step in a method or example comes with its reason. It also explains the symbols next to the text that uses them, and gives figures and a one-page recap. Dense material typically gives 12 to 18 pages.
 
 ## Start
 
